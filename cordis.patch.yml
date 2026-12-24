@@ -1,0 +1,21 @@
+# DeepSeek Harness bundle layer for the Tampermonkey MCP bridge.
+# Installed into the `web` profile, this inserts one MCP client that runs
+# server.mjs over stdio and exposes its tools as mcp__tampermonkey__*.
+#
+# Paths default to the author's layout and can be overridden with the
+# TAMPERMONKEY_MCP_SERVER, TAMPERMONKEY_MCP_WORKDIR, TAMPERMONKEY_MCP_CDP_URL,
+# TAMPERMONKEY_MCP_EXTENSION_ID, and TAMPERMONKEY_MCP_NODE environment variables.
+- insert:
+    - id: mcp-tampermonkey
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: tampermonkey
+        transport: stdio
+        command: !!js "process.env.TAMPERMONKEY_MCP_NODE || process.env.DSH_NODE_EXECUTABLE || 'node'"
+        args:
+          - !!js "process.env.TAMPERMONKEY_MCP_SERVER || (process.env.HOME + '/Projects/dsh-plugins/dsh-tampermonkey-mcp/server.mjs')"
+        cwd: !!js "process.env.TAMPERMONKEY_MCP_WORKDIR || (process.env.HOME + '/Projects/ROBLOX2016stylus')"
+        env:
+          TAMPERMONKEY_MCP_CDP_URL: !!js "process.env.TAMPERMONKEY_MCP_CDP_URL || 'http://127.0.0.1:9222'"
+          TAMPERMONKEY_MCP_EXTENSION_ID: !!js "process.env.TAMPERMONKEY_MCP_EXTENSION_ID || 'dhdgffkkebhmkfjojejmpbldmpobfkfo'"
+        failOnStartupError: false

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tampermonkey MCP 桥接",
+    "description": "将 Brave 中的 Tampermonkey 扩展连接到智能体，以便列出、读取、安装、更新、启用、停用或删除用户脚本。需要启用远程调试的 Brave，并打开该扩展的“允许用户脚本”设置。",
+    "detail": "docs/DETAIL.md"
+  }
+}

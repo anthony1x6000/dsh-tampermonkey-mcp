@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Tampermonkey MCP bridge",
+    "description": "Connects the Tampermonkey extension in Brave to the agent so it can list, read, install, update, enable, disable, or remove userscripts. Requires Brave with remote debugging enabled and the extension's Allow user scripts setting turned on.",
+    "detail": "docs/DETAIL.md"
+  }
+}
